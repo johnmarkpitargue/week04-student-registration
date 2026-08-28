@@ -137,15 +137,28 @@
             <!-- Program -->
             <div>
                 <label class="block font-medium mb-2">Program</label>
-                <input
-                    type="text"
+
+                <select
                     name="program"
-                    value="{{ old('program') }}"
                     class="w-full border rounded-lg px-4 py-2"
                     required
                 >
-            </div>
+                    <option value="">Select Program</option>
 
+                    <option value="BSIT" {{ old('program') == 'BSIT' ? 'selected' : '' }}>
+                        BSIT - Bachelor of Science in Information Technology
+                    </option>
+
+                    <option value="BSCS" {{ old('program') == 'BSCS' ? 'selected' : '' }}>
+                        BSCS - Bachelor of Science in Computer Science
+                    </option>
+                </select>
+
+                @error('program')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+            
             <!-- Year Level -->
             <div>
                 <label class="block font-medium mb-2">Year Level</label>

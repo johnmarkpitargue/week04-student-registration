@@ -1,269 +1,141 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@extends('layouts.app')
 
-    <title>Student Profile</title>
+@section('title', 'Student Profile')
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+@section('content')
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #1f2937;
-        }
+<div class="max-w-4xl mx-auto">
 
-        .container {
-            width: 95%;
-            max-width: 900px;
-            margin: 40px auto;
-        }
+    <!-- Main Card -->
+    <div class="rounded-2xl
+                border border-gray-200 dark:border-gray-800
+                bg-white dark:bg-gray-900
+                shadow-sm overflow-hidden">
 
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 35px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-        }
+        <!-- Header -->
+        <div class="px-6 py-8 text-center
+                    border-b border-gray-200 dark:border-gray-800">
 
-        .success {
-            background: #d1fae5;
-            color: #065f46;
-            padding: 14px 18px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-        }
+            <h1 class="text-3xl font-bold">
+                Student Profile
+            </h1>
 
-        .title {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+            <p class="mt-2 text-gray-500 dark:text-gray-400">
+                Registered student information
+            </p>
 
-        .title h1 {
-            margin: 0;
-            font-size: 30px;
-        }
-
-        .title p {
-            color: #6b7280;
-        }
-
-        .profile {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .profile img {
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 5px solid #e5e7eb;
-        }
-
-        .profile-name {
-            font-size: 24px;
-            font-weight: bold;
-            margin-top: 15px;
-        }
-
-        .details {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .detail {
-            background: #f9fafb;
-            padding: 15px;
-            border-radius: 8px;
-        }
-
-        .detail.full {
-            grid-column: span 2;
-        }
-
-        .label {
-            font-size: 13px;
-            color: #6b7280;
-            margin-bottom: 5px;
-        }
-
-        .value {
-            font-weight: bold;
-            word-break: break-word;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 12px;
-            margin-top: 30px;
-        }
-
-        .btn {
-            text-decoration: none;
-            color: white;
-            padding: 12px 18px;
-            border-radius: 7px;
-            font-weight: bold;
-        }
-
-        .btn-list {
-            background: #4b5563;
-        }
-
-        .btn-register {
-            background: #2563eb;
-        }
-
-        .btn-list:hover {
-            background: #374151;
-        }
-
-        .btn-register:hover {
-            background: #1d4ed8;
-        }
-
-        @media (max-width: 650px) {
-            .details {
-                grid-template-columns: 1fr;
-            }
-
-            .detail.full {
-                grid-column: span 1;
-            }
-
-            .buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                text-align: center;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <div class="card">
-
-        @if(session('success'))
-            <div class="success">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        <div class="title">
-            <h1>Student Profile</h1>
-            <p>Registered student information</p>
         </div>
 
-        <div class="profile">
+
+        <!-- Profile -->
+        <div class="px-6 py-8 text-center">
 
             @if($student->profile_picture)
 
                 <img
                     src="{{ asset('storage/' . $student->profile_picture) }}"
                     alt="Profile Picture"
-                >
+                    class="w-36 h-36 mx-auto object-cover
+                           rounded-full
+                           border-4 border-gray-200
+                           dark:border-gray-700
+                           shadow-md">
 
             @else
 
-                <div>
-                    No Profile Picture
+                <div class="w-36 h-36 mx-auto
+                            rounded-full
+                            bg-gray-100 dark:bg-gray-800
+                            flex items-center justify-center
+                            text-gray-400">
+                    No Photo
                 </div>
 
             @endif
 
-            <div class="profile-name">
+            <h2 class="mt-5 text-2xl font-bold">
+
                 {{ $student->first_name }}
                 {{ $student->middle_name }}
                 {{ $student->last_name }}
+
+            </h2>
+
+        </div>
+
+
+        <!-- Details -->
+        <div class="px-6 pb-8">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                @php
+                    $details = [
+                        'Student ID' => $student->student_id,
+                        'Email Address' => $student->email,
+                        'Mobile Number' => $student->mobile_number,
+                        'Date of Birth' => $student->date_of_birth,
+                        'Gender' => $student->gender,
+                        'Program' => $student->program,
+                        'Year Level' => $student->year_level,
+                        'Address' => $student->address,
+                    ];
+                @endphp
+
+                @foreach($details as $label => $value)
+
+                    <div class="rounded-xl
+                                bg-gray-50 dark:bg-gray-800
+                                border border-gray-100
+                                dark:border-gray-700
+                                p-4">
+
+                        <p class="text-xs font-medium uppercase
+                                  tracking-wide
+                                  text-gray-500 dark:text-gray-400">
+                            {{ $label }}
+                        </p>
+
+                        <p class="mt-1 font-semibold
+                                  break-words">
+                            {{ $value }}
+                        </p>
+
+                    </div>
+
+                @endforeach
+
             </div>
 
         </div>
 
-        <div class="details">
 
-            <div class="detail">
-                <div class="label">Student ID</div>
-                <div class="value">
-                    {{ $student->student_id }}
-                </div>
-            </div>
-
-            <div class="detail">
-                <div class="label">Email Address</div>
-                <div class="value">
-                    {{ $student->email }}
-                </div>
-            </div>
-
-            <div class="detail">
-                <div class="label">Mobile Number</div>
-                <div class="value">
-                    {{ $student->mobile_number }}
-                </div>
-            </div>
-
-            <div class="detail">
-                <div class="label">Date of Birth</div>
-                <div class="value">
-                    {{ $student->date_of_birth }}
-                </div>
-            </div>
-
-            <div class="detail">
-                <div class="label">Gender</div>
-                <div class="value">
-                    {{ $student->gender }}
-                </div>
-            </div>
-
-            <div class="detail">
-                <div class="label">Program</div>
-                <div class="value">
-                    {{ $student->program }}
-                </div>
-            </div>
-
-            <div class="detail">
-                <div class="label">Year Level</div>
-                <div class="value">
-                    {{ $student->year_level }}
-                </div>
-            </div>
-
-            <div class="detail full">
-                <div class="label">Address</div>
-                <div class="value">
-                    {{ $student->address }}
-                </div>
-            </div>
-
-        </div>
-
-        <div class="buttons">
+        <!-- Buttons -->
+        <div class="px-6 py-6
+                    border-t border-gray-200 dark:border-gray-800
+                    flex flex-col sm:flex-row gap-3">
 
             <a
                 href="{{ route('students.index') }}"
-                class="btn btn-list"
-            >
+                class="flex-1 text-center rounded-xl
+                       px-5 py-3
+                       bg-gray-100 text-gray-900
+                       hover:bg-gray-200
+                       dark:bg-gray-800 dark:text-white
+                       dark:hover:bg-gray-700
+                       font-medium transition">
                 ← Back to Student List
             </a>
 
             <a
                 href="{{ route('students.create') }}"
-                class="btn btn-register"
-            >
+                class="flex-1 text-center rounded-xl
+                       px-5 py-3
+                       bg-gray-900 text-white
+                       hover:bg-gray-700
+                       dark:bg-white dark:text-gray-900
+                       dark:hover:bg-gray-200
+                       font-medium transition">
                 + Register Another Student
             </a>
 
@@ -273,5 +145,4 @@
 
 </div>
 
-</body>
-</html>
+@endsection

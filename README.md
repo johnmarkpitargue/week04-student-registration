@@ -1,59 +1,104 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Student Registration System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Introduction
 
-## About Laravel
+The Student Registration System is a Laravel-based web application developed for the Week 4 laboratory activity in ITST 302 – Client-Server Technologies.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The system allows students to register their personal and academic information through an online registration form. It validates submitted information, stores student records in a MySQL database, uploads and displays a student profile picture, and provides a student profile page and student list.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This project demonstrates how Laravel handles client requests, server-side validation, database operations, file uploads, and user notifications through flash messages.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Objectives
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+The objectives of this project are to:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Develop a registration form using Laravel Blade templates.
+- Process form submissions using Laravel controllers.
+- Implement server-side validation.
+- Prevent invalid student information from being submitted.
+- Store student records in a MySQL database.
+- Upload and securely store student profile pictures.
+- Display success and validation error messages.
+- Display registered student information.
+- Understand the Laravel request lifecycle.
+- Apply Git version control and project documentation practices.
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Features
 
-### Premium Partners
+The Student Registration System includes:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- Student registration form
+- Student ID validation
+- Name and personal information fields
+- Email validation
+- Mobile number validation
+- BSIT and BSCS program selection
+- Year level selection
+- Address input
+- Profile picture upload
+- Server-side validation
+- Flash success messages
+- Student profile page
+- Student list
+- Student profile viewing
+- MySQL database integration
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Laravel Request Lifecycle
 
-## Code of Conduct
+When a student submits the registration form, the request follows several stages in the Laravel application.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Request Flow
 
-## Security Vulnerabilities
+![Laravel Request Lifecycle](documentation/laravel-request-lifecycle.png)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Validation Rules
 
-## License
+The Student Registration System uses Laravel server-side validation to make sure that submitted student information is complete, valid, and safe before it is stored in the MySQL database. The validation rules also help prevent duplicate records and invalid file uploads.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Required Fields
+
+Required validation ensures that important information is provided before the registration is processed. Fields such as Student ID, name, email, program, year level, and address should not be empty because they are necessary for creating a complete student record.
+
+## Unique Constraints
+
+The Student ID and email address must be unique. This prevents two students from being registered using the same Student ID or email address. It helps maintain accurate and reliable student records.
+
+## Email Validation
+
+The email field uses email validation to make sure the submitted value follows a valid email format.
+
+## Numeric Validation
+
+Numeric validation is applied to the Student ID and mobile number. This prevents users from entering letters where numerical information is expected.
+
+## Image Validation
+
+The profile picture is validated to ensure that the uploaded file is an image. The system accepts:
+
+.jpg
+.jpeg
+.png
+
+This helps prevent unsupported files from being uploaded and provides safer file handling. Laravel's activity specifically requires the profile picture to use image validation and store the uploaded file through Laravel Storage.
+
+## File Size Restriction
+
+The profile picture has a maximum file size of 2 MB,
+The max:2048 rule limits the upload to 2 MB. This helps prevent unnecessarily large files from consuming storage space and can improve application performance.
+
+## Database Design
+
+![The Entity Relationship Design](documentation/database-erd.png)
+
+## Flowchart 
+
+![Flowchart of Registration System](documentation/registration-flowchart.png)
+
+## Screenshot
+
